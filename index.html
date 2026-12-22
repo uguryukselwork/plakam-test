@@ -5,9 +5,40 @@
     <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#00142E" />
+    <!--
+      Ana ekrana eklenen web uygulaması: durum çubuğu düz (saydam değil). "black-translucent"
+      ile yeni iOS sayfa yüksekliğini durum çubuğu kadar kısa veriyor ve ekranın altındaki
+      şeride hiçbir şey çizmiyordu (boş beyaz/gri şerit). Koyu temada siyah çubuk.
+      Capacitor (TestFlight/App Store) bu etiketi kullanmaz.
+    -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      (function () {
+        var enabled = true;
+        if (!enabled) return;
+        var pref = "system";
+        try {
+          var saved = localStorage.getItem("plakam_appearance");
+          if (saved === "light" || saved === "dark" || saved === "system") pref = saved;
+        } catch (e) {}
+        var dark =
+          pref === "dark" ||
+          (pref === "system" &&
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var theme = dark ? "dark" : "light";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-theme-pref", pref);
+        root.style.colorScheme = theme;
+        var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (sb) sb.setAttribute("content", theme === "dark" ? "black" : "default");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#05060a" : "#00142E");
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PLAKAM." />
     <link rel="icon" type="image/png" href="/plakam-test/logo.png" />
     <link rel="shortcut icon" type="image/png" href="/plakam-test/logo.png" />
@@ -15,7 +46,7 @@
     <link rel="manifest" href="/plakam-test/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:ital,wght@0,500;0,600;0,700;1,800&family=DM+Sans:wght@400;500;700&family=Barlow+Condensed:wght@600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <title>Plakam / Motorum - Araç Sosyal Medyası</title>
     <meta name="description" content="Modern araç ve motosiklet sosyal medya platformu. Plakanla bağlan, tutkunu paylaş." />
     <meta property="og:title" content="Plakam / Motorum" />
@@ -24,8 +55,8 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/plakam-test/logo.png" />
-    <script type="module" crossorigin src="/plakam-test/assets/index-BUkd0jVW.js"></script>
-    <link rel="stylesheet" crossorigin href="/plakam-test/assets/index-DH6CXfaL.css">
+    <script type="module" crossorigin src="/plakam-test/assets/index-Qclua4bT.js"></script>
+    <link rel="stylesheet" crossorigin href="/plakam-test/assets/index-DwdUPgc9.css">
   </head>
   <body>
     <div id="root"></div>
