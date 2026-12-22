@@ -1,0 +1,1 @@
+import{H as e}from"./index-DancfQ5S.js";var t=class extends e{async requestReview(){throw this.unimplemented(`Not implemented on web.`)}};export{t as InAppReviewWeb};
