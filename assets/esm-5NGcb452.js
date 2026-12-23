@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-BACwrFAW.js","assets/index-BN0-3U5G.js","assets/index-ChdyM1s-.css"])))=>i.map(i=>d[i]);
-import{H as e,W as t}from"./index-BN0-3U5G.js";var n=t(`InAppReview`,{web:()=>e(()=>import(`./web-BACwrFAW.js`).then(e=>new e.InAppReviewWeb),__vite__mapDeps([0,1,2]))});export{n as InAppReview};
