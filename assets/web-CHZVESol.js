@@ -1,1 +1,0 @@
-import{ft as e}from"./index-5PPNr6Of.js";var t=class extends e{async requestReview(){throw this.unimplemented(`Not implemented on web.`)}};export{t as InAppReviewWeb};
