@@ -1,1 +1,0 @@
-import{an as e}from"./index-DLOcaXr8.js";var t=class extends e{async requestReview(){throw this.unimplemented(`Not implemented on web.`)}};export{t as InAppReviewWeb};
