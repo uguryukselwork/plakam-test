@@ -1,0 +1,1 @@
+import{mn as e}from"./index-D7pHARF1.js";var t=class extends e{async requestReview(){throw this.unimplemented(`Not implemented on web.`)}};export{t as InAppReviewWeb};
