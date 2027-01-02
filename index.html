@@ -62,7 +62,26 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/plakam-test/logo.png" />
-    <script type="module" crossorigin src="/plakam-test/assets/index-CAUXUS03.js"></script>
+    <script>
+/* Yalnız yedek test sitesi (/plakam-test/): kök adresli resimler alt klasöre çevrilir. Kayıtlı veri değişmez. */
+(function(){
+  var B='/plakam-test', RE=/^\/(images\/|auth-road|logo\.png)/, BG=/url\((["']?)\/(images\/|auth-road|logo\.png)/g;
+  function fix(el){
+    if(!el.getAttribute) return;
+    ['src','poster','href'].forEach(function(a){
+      if(a==='href' && el.tagName!=='image') return;
+      var v=el.getAttribute(a); if(v && RE.test(v)) el.setAttribute(a,B+v);
+    });
+    var st=el.getAttribute('style');
+    if(st){ var n=st.replace(BG,'url($1'+B+'/$2'); if(n!==st) el.setAttribute('style',n); }
+  }
+  function walk(n){ fix(n); if(n.querySelectorAll) n.querySelectorAll('[src],[poster],[style],image').forEach(fix); }
+  new MutationObserver(function(list){
+    list.forEach(function(m){ if(m.type==='attributes') fix(m.target); else m.addedNodes.forEach(walk); });
+  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','poster','href','style']});
+})();
+</script>
+<script type="module" crossorigin src="/plakam-test/assets/index-CAUXUS03.js"></script>
     <link rel="stylesheet" crossorigin href="/plakam-test/assets/index-DQJzgErR.css">
   </head>
   <body>
