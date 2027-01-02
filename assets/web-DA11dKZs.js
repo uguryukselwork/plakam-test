@@ -1,0 +1,1 @@
+import{hn as e}from"./index-CAUXUS03.js";var t=class extends e{async requestReview(){throw this.unimplemented(`Not implemented on web.`)}};export{t as InAppReviewWeb};
